@@ -1,0 +1,20 @@
+PHAN TICH CAC PHEP DO KHOANG CACH TRONG PGVECTOR VA UNG DUNG TRONG RAG BAI 3
+
+1. Su khac biet giua cac phep do khoang cach trong PostgreSQL pgvector:
+- Cosine Distance (toan tu <=> trong pgvector):
+  - Cong thuc: 1 - (A . B) / (||A|| * ||B||), trong do do tuong dong Cosine bang tich vo huong chia cho tich do dai hai vector.
+  - Dac diem hinh hoc: Do goc giua hai vector trong khong gian da chieu ma khong phu thuoc vao do dai (magnitude) cua vector.
+  - Gia tri tra ve: Khoang cach nam trong doan tu 0 (hai vector hoan toan cung huong) den 2 (hai vector nguoc huong nhau). Do tuong dong tuong ung nam tu 1 den -1.
+- Euclidean Distance / L2 Distance (toan tu <-> trong pgvector):
+  - Cong thuc: Can bac hai cua tong binh phuong hieu cac toa do tuong ung giua hai vector sqrt(sum((Ai - Bi)^2)).
+  - Dac diem hinh hoc: Do khoang cach duong thang vat ly giua hai diem mut cua vector trong khong gian.
+  - Gia tri tra ve: Tu 0 (hai vector trung nhau) den vo cung. Gia tri nay bi anh huong cuc ky lon boi do lon (magnitude) cua tung vector.
+- Dot Product / Inner Product (toan tu tich vo huong am trong pgvector):
+  - Cong thuc: Tong tich cac phan tu tuong ung sum(Ai * Bi). Trong pgvector, toan tu nay tra ve gia tri am cua tich vo huong (- (A . B)) de phu hop voi co che sap xep tang dan cua index.
+  - Dac diem hinh hoc: Ket hop ca goc tao boi hai vector lan do dai cua chung.
+  - Gia tri tra ve: Bien thien tu am vo cung den duong vo cung. Neu cac vector da duoc chuan hoa (normalized) ve do dai bang 1 (unit vector), Dot Product se cho ket qua tuong duong voi Cosine Similarity nhung tinh toan nhanh hon.
+
+2. Ly do Cosine Similarity phu hop nhat cho tim kiem ngu nghia van ban trong RAG:
+- Loai bo anh huong cua do dai van ban: Trong thuc te, mot doan van ban dai va mot doan van ban ngan co the dien dat cung mot y nghia. Doan dai chua nhieu tu hon se khien vector co do lon magnitude lon hon. Neu dung L2 Distance, hai doan van nay se bi coi la o rat xa nhau. Cosine Similarity chi quan tam den huong (direction) cua vector chu khong quan tam den do dai, do do van nhan dien chinh xac hai doan van co chung ngu nghia.
+- Tuong thich voi mo hinh Embedding hien dai: Cac mo hinh embedding van ban nhu nomic-embed-text, text-embedding-3-small, bge-large deu duoc huan luyen de bieu dien y nghia ngu nghia theo huong vector trong khong gian sieu phang. Cac tu dong nghia hoac cau co lien quan se nam tren cac vector co goc nho voi nhau.
+- Thiet lap nguong loc Similarity Threshold on dinh: Vi do tuong dong Cosine luon nam trong khoang co dinh tu -1 den 1 (hoac chuan hoa 0 den 1), ky su he thong de dang dat nguong cat chuan xac (vi du 0.75 hoac 0.8) de ngan chan cac cau hoi ngoai le ma khong bi sai lech theo quy mo vector.
